@@ -198,7 +198,7 @@ class KqlTableResponse(object):
 
             if col_type == "timespan":
                 frame[col_name] = pandas.to_timedelta(
-                    frame[col_name].apply(lambda t: t.replace(".", " days ") if type(t) is str and "." in t.split(":")[0] else t)
+                    frame[col_name].apply(lambda t: t.replace(".", " days ", 1) if type(t) is str and "." in t.split(":")[0] else t)
                 )
 
             elif col_type == "datetime":
